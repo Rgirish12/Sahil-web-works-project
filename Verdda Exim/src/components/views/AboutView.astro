@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import logoAsset from '../../assets/logo/verdda-exim-logo.jpg';
+import ExportSteps from '../ExportSteps.astro';
+import { certifications } from '../../data/certifications';
+import { company } from '../../data/company';
+import { exportMarkets } from '../../data/markets';
+import { getCopy, getLocalizedPath } from '../../i18n/utils';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const contactPath = getLocalizedPath(locale, 'contact');
+---
+
+<section class="surface-grain border-b border-sand bg-parchment py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="max-w-3xl">
+      <p class="eyebrow">{copy.aboutPage.eyebrow}</p>
+      <h1 class="mt-4 font-serif text-4xl font-semibold tracking-tight text-forest sm:text-5xl">
+        {copy.aboutPage.heading}
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-ink-soft">
+        {copy.aboutPage.intro}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-parchment py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-5 reveal">
+        <div class="logo-frame rounded-sm p-3 shadow-card">
+          <Image
+            src={logoAsset}
+            alt={copy.logoAlt}
+            widths={[480, 772]}
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            loading="lazy"
+            class="block h-auto w-full object-contain"
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 reveal reveal-delay-1">
+        <p class="eyebrow">{copy.aboutPage.missionEyebrow}</p>
+        <h2 class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+          {copy.aboutPage.missionHeading}
+        </h2>
+        <p class="mt-5 text-base leading-relaxed text-ink-soft">
+          {copy.aboutPage.missionBody}
+        </p>
+
+        <h3 class="mt-10 font-serif text-xl font-semibold text-forest">
+          {copy.aboutPage.approachHeading}
+        </h3>
+        <div class="mt-5 divide-y divide-sand border-y border-sand">
+          {copy.aboutPage.approachItems.map((item) => (
+            <div class="py-4 grid gap-1.5 sm:grid-cols-12 sm:gap-4">
+              <p class="text-sm font-semibold text-forest sm:col-span-4">{item.title}</p>
+              <p class="text-sm leading-relaxed text-ink-soft sm:col-span-8">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Leadership Block -->
+<section class="border-t border-sand bg-cream py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-8 rounded-sm border border-sand-deep bg-ivory p-8 sm:p-10 lg:grid-cols-12 lg:items-center reveal">
+      <div class="lg:col-span-8">
+        <p class="eyebrow">{copy.aboutPage.leadershipEyebrow}</p>
+        <h2 class="mt-3 text-2xl font-semibold text-forest sm:text-3xl">
+          {copy.aboutPage.leadershipHeading}
+        </h2>
+        <dl class="mt-6 grid gap-6 sm:grid-cols-2">
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-soil">
+              {copy.aboutPage.roleLabel}
+            </dt>
+            <dd class="mt-1 font-serif text-xl font-semibold text-forest">
+              {company.contactPerson}
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-soil">
+              {copy.aboutPage.baseLabel}
+            </dt>
+            <dd class="mt-1 text-sm leading-relaxed text-ink-soft">
+              {company.address.line2}, {company.address.cityPostal}, {company.address.region}
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <div class="lg:col-span-4 lg:text-right">
+        <a
+          href={contactPath}
+          class="inline-flex items-center justify-center rounded-sm bg-forest px-6 py-3.5 text-sm font-semibold text-ivory transition-colors hover:bg-sprout"
+        >
+          {copy.aboutPage.contactCta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Future-ready Export Markets & Certifications (only render once real data is added) -->
+{(exportMarkets.length > 0 || certifications.length > 0) && (
+  <section class="border-t border-sand bg-parchment py-16">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8 grid gap-10 md:grid-cols-2">
+      {exportMarkets.length > 0 && (
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-forest">
+            {copy.aboutPage.marketsHeading}
+          </h2>
+          <ul class="mt-4 space-y-2 text-sm text-ink-soft">
+            {exportMarkets.map((market) => (
+              <li>• {market.region[locale]}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {certifications.length > 0 && (
+        <div>
+          <h2 class="font-serif text-2xl font-semibold text-forest">
+            {copy.aboutPage.certificationsHeading}
+          </h2>
+          <ul class="mt-4 space-y-2 text-sm text-ink-soft">
+            {certifications.map((cert) => (
+              <li>• {cert.name} — {cert.issuer}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<ExportSteps locale={locale} surface="parchment" />

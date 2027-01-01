@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import { buildWhatsAppUrl, getProductWhatsAppMessage } from '../data/company';
+import { productCategories, type ProductItem } from '../data/products';
+import { getCopy } from '../i18n/utils';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  product: ProductItem;
+  locale: Locale;
+}
+
+const { product, locale } = Astro.props;
+const copy = getCopy(locale);
+const category = productCategories.find((cat) => cat.key === product.category);
+const whatsappHref = buildWhatsAppUrl(
+  getProductWhatsAppMessage(locale, product.title[locale])
+);
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-sm border border-sand bg-ivory transition-shadow duration-200 hover:shadow-soft">
+  <!-- Automatically upgrades from typographic frame to optimized Image when product.image is added -->
+  <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-sand bg-cream">
+    {product.image ? (
+      <Image
+        src={product.image}
+        alt={product.imageAlt ? product.imageAlt[locale] : product.title[locale]}
+        widths={[480, 760, 1024]}
+        sizes="(max-width: 768px) 100vw, 50vw"
+        loading="lazy"
+        class="h-full w-full object-cover"
+      />
+    ) : (
+      <div class="flex h-full w-full flex-col items-center justify-center px-6 py-8 text-center">
+        <span class="inline-block border border-sand-deep bg-ivory px-2.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-soil tabular-nums">
+          {product.code}
+        </span>
+        <p class="mt-4 font-serif text-lg font-medium text-forest">
+          {copy.productsSection.photoComingSoon}
+        </p>
+        <p class="mt-1.5 max-w-xs text-xs leading-relaxed text-bark">
+          {copy.productsSection.photoNote}
+        </p>
+      </div>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col p-6 sm:p-8">
+    {category && (
+      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-soil">
+        {category.label[locale]}
+      </p>
+    )}
+    <h3 class="mt-2 font-serif text-2xl font-semibold leading-snug text-forest">
+      {product.title[locale]}
+    </h3>
+    <p class="mt-3 text-sm leading-relaxed text-ink-soft">
+      {product.summary[locale]}
+    </p>
+
+    <ul class="mt-6 space-y-2 border-t border-sand pt-5 text-sm text-ink-soft">
+      {product.specs.map((spec) => (
+        <li class="flex items-start gap-2.5">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-soil" aria-hidden="true" />
+          <span>{spec[locale]}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-auto pt-6">
+      <p class="mb-4 text-xs italic text-bark">
+        {product.statusNote[locale]}
+      </p>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-forest px-5 py-3 text-sm font-semibold text-ivory transition-colors hover:bg-sprout sm:w-auto"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.82 14.07c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.15-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.5-.14.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38Z" />
+        </svg>
+        <span>{copy.productsSection.enquireButton}</span>
+      </a>
+    </div>
+  </div>
+</article>

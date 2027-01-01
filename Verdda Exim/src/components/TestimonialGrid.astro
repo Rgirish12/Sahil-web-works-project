@@ -1,0 +1,60 @@
+---
+import { buildWhatsAppUrl } from '../data/company';
+import { testimonials } from '../data/testimonials';
+import { getCopy } from '../i18n/utils';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const feedbackMessage =
+  locale === 'mr'
+    ? 'नमस्कार Verdda Exim, मला माझा ग्राहक अभिप्राय शेअर करायचा आहे:'
+    : 'Hello Verdda Exim, I would like to share client feedback:';
+const feedbackHref = buildWhatsAppUrl(feedbackMessage);
+---
+
+{testimonials.length > 0 ? (
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {testimonials.map((item) => (
+      <figure class="flex h-full flex-col justify-between rounded-sm border border-sand bg-ivory p-7">
+        <blockquote class="font-serif text-base leading-relaxed text-forest">
+          “{item.quote[locale]}”
+        </blockquote>
+        <figcaption class="mt-6 border-t border-sand pt-4 text-sm">
+          <p class="font-semibold text-ink">{item.author}</p>
+          <p class="text-xs text-bark">
+            {item.company} · {item.location}
+          </p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+) : (
+  <div class="rounded-sm border border-sand bg-ivory px-6 py-12 text-center sm:px-12 sm:py-16">
+    <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-sand-deep bg-cream text-soil">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m8-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+      </svg>
+    </div>
+    <h3 class="mt-5 font-serif text-2xl font-semibold text-forest">
+      {copy.testimonialsSection.emptyTitle}
+    </h3>
+    <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-soft">
+      {copy.testimonialsSection.emptyBody}
+    </p>
+    <div class="mt-7">
+      <a
+        href={feedbackHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-sm border border-forest px-5 py-2.5 text-sm font-semibold text-forest transition-colors hover:bg-forest hover:text-ivory"
+      >
+        <span>{copy.testimonialsSection.emptyCta}</span>
+      </a>
+    </div>
+  </div>
+)}

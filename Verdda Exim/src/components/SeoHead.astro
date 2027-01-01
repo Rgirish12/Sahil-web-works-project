@@ -1,0 +1,81 @@
+---
+import logoAsset from '../assets/logo/verdda-exim-logo.jpg';
+import { company } from '../data/company';
+import { getAlternatePaths, getCopy } from '../i18n/utils';
+import type { Locale, PageKey } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const copy = getCopy(locale);
+const seo = copy.seo[page];
+const alternates = getAlternatePaths(page);
+const baseSite = company.siteUrl ? company.siteUrl.replace(/\/$/, '') : '';
+const canonicalUrl = baseSite ? `${baseSite}${alternates[locale]}` : undefined;
+const ogImageUrl = baseSite ? `${baseSite}${logoAsset.src}` : logoAsset.src;
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: company.name,
+  slogan: company.tagline.en,
+  email: company.email,
+  telephone: company.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: `${company.address.line1}, ${company.address.line2}`,
+    addressLocality: 'Mumbai',
+    addressRegion: 'Maharashtra',
+    postalCode: '400042',
+    addressCountry: 'IN',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    name: company.contactPerson,
+    telephone: company.phoneDisplay,
+    email: company.email,
+    availableLanguage: ['English', 'Marathi'],
+  },
+  ...(baseSite ? { url: baseSite, logo: `${baseSite}${logoAsset.src}` } : {}),
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<title>{seo.title}</title>
+<meta name="description" content={seo.description} />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#223f09" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" />
+
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+<link rel="alternate" hreflang="en" href={baseSite ? `${baseSite}${alternates.en}` : alternates.en} />
+<link rel="alternate" hreflang="mr" href={baseSite ? `${baseSite}${alternates.mr}` : alternates.mr} />
+<link rel="alternate" hreflang="x-default" href={baseSite ? `${baseSite}${alternates.en}` : alternates.en} />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={company.name} />
+<meta property="og:title" content={seo.title} />
+<meta property="og:description" content={seo.description} />
+<meta property="og:locale" content={locale === 'mr' ? 'mr_IN' : 'en_IN'} />
+<meta property="og:image" content={ogImageUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={seo.title} />
+<meta name="twitter:description" content={seo.description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+
+<script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />

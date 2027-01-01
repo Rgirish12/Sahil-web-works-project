@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette sampled directly from the original Verdda Exim logo */
+  --color-forest: #223f09;
+  --color-forest-deep: #172b06;
+  --color-sprout: #385707;
+  --color-leaf: #516f0f;
+  --color-soil: #834f1d;
+  --color-soil-dark: #683e16;
+  --color-bark: #6e634d;
+  --color-ink: #1b2114;
+  --color-ink-soft: #3a4031;
+
+  /* Surfaces & neutrals harmonious with the warm parchment logo card */
+  --color-parchment: #f6f0df;
+  --color-cream: #efead7;
+  --color-ivory: #fbf8f1;
+  --color-sand: #e3dbc7;
+  --color-sand-deep: #d4cab0;
+
+  /* WhatsApp action accent aligned with the botanical palette */
+  --color-whatsapp: #1f6e43;
+  --color-whatsapp-hover: #185735;
+
+  /* Typography */
+  --font-serif: "Lora", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+
+  /* Subtle elevation */
+  --shadow-soft: 0 12px 32px -18px rgb(34 63 9 / 0.16), 0 2px 6px -2px rgb(34 63 9 / 0.06);
+  --shadow-card: 0 8px 24px -16px rgb(27 33 20 / 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-forest);
+    text-wrap: balance;
+  }
+
+  :lang(mr) {
+    line-height: 1.72;
+  }
+
+  :lang(mr) h1,
+  :lang(mr) h2,
+  :lang(mr) h3 {
+    line-height: 1.32;
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-soil);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Subtle paper-warm surface depth without distracting grid overlays */
+.surface-grain {
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgb(251 248 241 / 0.72), transparent 55%),
+    radial-gradient(ellipse at 92% 95%, rgb(227 219 199 / 0.45), transparent 52%);
+}
+
+/* Restrained editorial rules */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-soil);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background-color: var(--color-soil);
+  opacity: 0.7;
+}
+
+:lang(mr) .eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.85rem;
+}
+
+/* Unaltered logo framing on matching warm cream stock */
+.logo-frame {
+  background-color: #f3ecda;
+  border: 1px solid var(--color-sand-deep);
+}
+
+/* Restrained scroll reveal */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progressive stagger for sibling blocks */
+html.js .reveal-delay-1 { transition-delay: 60ms; }
+html.js .reveal-delay-2 { transition-delay: 120ms; }
+html.js .reveal-delay-3 { transition-delay: 180ms; }
+html.js .reveal-delay-4 { transition-delay: 240ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  html.js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

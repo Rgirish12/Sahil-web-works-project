@@ -1,0 +1,57 @@
+---
+import { getAlternatePaths } from '../i18n/utils';
+import type { Locale, PageKey } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+  variant?: 'light' | 'dark';
+}
+
+const { locale, page, variant = 'light' } = Astro.props;
+const paths = getAlternatePaths(page);
+
+const containerClass =
+  variant === 'dark'
+    ? 'border-parchment/25 bg-forest-deep/50 text-parchment/80'
+    : 'border-sand-deep bg-ivory text-bark';
+
+const activeClass =
+  variant === 'dark'
+    ? 'bg-parchment text-forest font-semibold'
+    : 'bg-forest text-ivory font-semibold';
+
+const inactiveClass =
+  variant === 'dark'
+    ? 'hover:text-parchment'
+    : 'hover:text-forest';
+---
+
+<div
+  class={`inline-flex items-center rounded-sm border p-0.5 text-xs ${containerClass}`}
+  role="group"
+  aria-label="Language switcher"
+>
+  <a
+    href={paths.en}
+    lang="en"
+    hreflang="en"
+    aria-current={locale === 'en' ? 'page' : undefined}
+    class={`rounded-[2px] px-2.5 py-1 whitespace-nowrap transition-colors ${
+      locale === 'en' ? activeClass : inactiveClass
+    }`}
+  >
+    EN
+  </a>
+  <a
+    href={paths.mr}
+    lang="mr"
+    hreflang="mr"
+    aria-current={locale === 'mr' ? 'page' : undefined}
+    class={`rounded-[2px] px-2.5 py-1 whitespace-nowrap transition-colors ${
+      locale === 'mr' ? activeClass : inactiveClass
+    }`}
+  >
+    मराठी
+  </a>
+</div>

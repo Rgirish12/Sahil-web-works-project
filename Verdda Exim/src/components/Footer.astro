@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import logoAsset from '../assets/logo/verdda-exim-logo.jpg';
+import { company } from '../data/company';
+import { getCopy, getLocalizedPath } from '../i18n/utils';
+import type { Locale, PageKey } from '../i18n/types';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  page: PageKey;
+}
+
+const { locale, page } = Astro.props;
+const copy = getCopy(locale);
+const navItems: PageKey[] = ['home', 'about', 'products', 'testimonials', 'contact'];
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-forest-deep bg-forest text-parchment">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+      <!-- Brand column -->
+      <div class="lg:col-span-4 space-y-5">
+        <a
+          href={getLocalizedPath(locale, 'home')}
+          class="inline-block rounded-sm bg-[#f3ecda] p-1.5 border border-sand-deep/40"
+          aria-label={company.name}
+        >
+          <Image
+            src={logoAsset}
+            alt={copy.logoAlt}
+            width={186}
+            height={98}
+            loading="lazy"
+            class="block h-14 w-auto object-contain"
+          />
+        </a>
+        <p class="font-serif text-lg text-parchment">
+          {company.tagline[locale]}
+        </p>
+        <p class="max-w-sm text-sm leading-relaxed text-parchment/80">
+          {copy.footer.description}
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="lg:col-span-2 space-y-4">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-parchment/70">
+          {copy.footer.navHeading}
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          {navItems.map((key) => (
+            <li>
+              <a
+                href={getLocalizedPath(locale, key)}
+                class="text-parchment/85 transition-colors hover:text-ivory hover:underline underline-offset-4"
+              >
+                {copy.nav[key]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="lg:col-span-4 space-y-4">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-parchment/70">
+          {copy.footer.contactHeading}
+        </h2>
+        <div class="space-y-2.5 text-sm text-parchment/85">
+          <p class="font-medium text-ivory">{company.contactPerson}</p>
+          <p>
+            <span class="text-parchment/65">{copy.contactPage.phoneLabel}: </span>
+            <a href={company.phoneHref} class="tabular-nums hover:text-ivory hover:underline underline-offset-4">
+              {company.phoneDisplay}
+            </a>
+          </p>
+          <p>
+            <span class="text-parchment/65">{copy.contactPage.whatsappLabel}: </span>
+            <a href={company.whatsappHref} class="tabular-nums hover:text-ivory hover:underline underline-offset-4">
+              {company.whatsappDisplay}
+            </a>
+          </p>
+          <p>
+            <a
+              href={`mailto:${company.email}`}
+              class="break-all hover:text-ivory hover:underline underline-offset-4"
+            >
+              {company.email}
+            </a>
+          </p>
+          <address class="not-italic leading-relaxed text-parchment/75 pt-1">
+            {company.address.line1}, {company.address.line2}, {company.address.cityPostal}, {company.address.region}
+          </address>
+        </div>
+      </div>
+
+      <!-- Language -->
+      <div class="lg:col-span-2 space-y-4">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.15em] text-parchment/70">
+          {copy.footer.languageHeading}
+        </h2>
+        <LanguageSwitcher locale={locale} page={page} variant="dark" />
+        <p class="text-xs leading-relaxed text-parchment/70 pt-2">
+          {copy.footer.whatsappNote}
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-parchment/15 pt-6 text-xs text-parchment/70 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {currentYear} {company.name}. {copy.footer.rights}</p>
+      <p class="text-parchment/60">{company.tagline.en}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,67 @@
+---
+import { exportSteps } from '../data/exportProcess';
+import { getCopy } from '../i18n/utils';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  surface?: 'cream' | 'parchment';
+}
+
+const { locale, surface = 'cream' } = Astro.props;
+const copy = getCopy(locale);
+const bgClass = surface === 'cream' ? 'bg-cream border-y border-sand' : 'bg-parchment';
+---
+
+<section class={`py-20 lg:py-24 ${bgClass}`} aria-labelledby="export-flow-heading">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="max-w-2xl reveal">
+      <p class="eyebrow">{copy.exportFlow.eyebrow}</p>
+      <h2 id="export-flow-heading" class="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+        {copy.exportFlow.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-soft">
+        {copy.exportFlow.intro}
+      </p>
+    </div>
+
+    <ol class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:border-t lg:border-sand-deep">
+      {exportSteps.map((step, index) => (
+        <li
+          class={`reveal reveal-delay-${Math.min(index + 1, 4)} relative flex flex-col justify-between rounded-sm border border-sand bg-ivory p-6 lg:rounded-none lg:border-0 lg:border-r lg:border-sand-deep lg:bg-transparent lg:px-5 lg:pt-8 lg:pb-4 lg:last:border-r-0`}
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 lg:block">
+              <span class="font-serif text-3xl font-semibold tabular-nums text-soil">
+                {step.number}
+              </span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-bark lg:mt-2 lg:block">
+                {step.note[locale]}
+              </span>
+            </div>
+            <h3 class="mt-4 font-serif text-lg font-semibold leading-snug text-forest">
+              {step.title[locale]}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">
+              {step.description[locale]}
+            </p>
+          </div>
+          {index < exportSteps.length - 1 && (
+            <div
+              class="hidden lg:flex items-center justify-end mt-6 text-soil/50"
+              aria-hidden="true"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5" />
+              </svg>
+            </div>
+          )}
+        </li>
+      ))}
+    </ol>
+
+    <p class="mt-8 border-l-2 border-soil pl-4 text-xs leading-relaxed text-bark reveal">
+      {copy.exportFlow.disclaimer}
+    </p>
+  </div>
+</section>

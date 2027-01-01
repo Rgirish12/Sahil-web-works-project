@@ -1,0 +1,103 @@
+---
+import ExportSteps from '../ExportSteps.astro';
+import ProductCard from '../ProductCard.astro';
+import { buildWhatsAppUrl, getDefaultWhatsAppMessage } from '../../data/company';
+import { catalogues, productCategories, products } from '../../data/products';
+import { getCopy } from '../../i18n/utils';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const whatsappHref = buildWhatsAppUrl(getDefaultWhatsAppMessage(locale));
+---
+
+<section class="surface-grain border-b border-sand bg-parchment py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="max-w-3xl">
+      <p class="eyebrow">{copy.productsPage.eyebrow}</p>
+      <h1 class="mt-4 font-serif text-4xl font-semibold tracking-tight text-forest sm:text-5xl">
+        {copy.productsPage.heading}
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-ink-soft">
+        {copy.productsPage.intro}
+      </p>
+      <p class="mt-6 border-l-2 border-soil pl-4 text-sm leading-relaxed text-bark">
+        {copy.productsPage.honestyNotice}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Category Overview -->
+<section class="bg-parchment py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-6 border-b border-sand pb-12 md:grid-cols-2">
+      {productCategories.map((cat, idx) => (
+        <div class={`reveal reveal-delay-${idx + 1} rounded-sm border border-sand bg-ivory p-6`}>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-soil">
+            0{idx + 1}
+          </p>
+          <h2 class="mt-2 font-serif text-2xl font-semibold text-forest">
+            {cat.label[locale]}
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">
+            {cat.description[locale]}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-12 grid gap-8 md:grid-cols-2">
+      {products.map((product, index) => (
+        <div class={`reveal reveal-delay-${index + 1}`}>
+          <ProductCard product={product} locale={locale} />
+        </div>
+      ))}
+    </div>
+
+    <!-- Future-ready Catalogue Slot -->
+    <div class="mt-16 rounded-sm border border-sand-deep bg-cream p-8 sm:p-10 reveal">
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-2xl">
+          <h2 class="font-serif text-2xl font-semibold text-forest">
+            {copy.productsPage.catalogueHeading}
+          </h2>
+          {catalogues.length === 0 ? (
+            <p class="mt-2.5 text-sm leading-relaxed text-ink-soft">
+              {copy.productsPage.catalogueComingSoon}
+            </p>
+          ) : (
+            <ul class="mt-4 space-y-2">
+              {catalogues.map((doc) => (
+                <li class="flex items-center justify-between gap-4 border-b border-sand pb-2 text-sm">
+                  <span class="font-medium text-forest">{doc.title[locale]}</span>
+                  <a
+                    href={doc.href}
+                    download
+                    class="text-xs font-semibold text-soil underline underline-offset-4 hover:text-forest"
+                  >
+                    {copy.productsPage.downloadLabel}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center justify-center gap-2 rounded-sm bg-whatsapp px-6 py-3.5 text-sm font-semibold text-ivory transition-colors hover:bg-whatsapp-hover"
+        >
+          <span>{copy.productsPage.customEnquiryCta}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ExportSteps locale={locale} surface="cream" />

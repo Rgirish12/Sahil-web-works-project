@@ -1,0 +1,121 @@
+---
+import EnquiryForm from '../EnquiryForm.astro';
+import LocationMap from '../LocationMap.astro';
+import { buildWhatsAppUrl, company, getDefaultWhatsAppMessage } from '../../data/company';
+import { getCopy } from '../../i18n/utils';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale);
+const whatsappHref = buildWhatsAppUrl(getDefaultWhatsAppMessage(locale));
+---
+
+<section class="surface-grain border-b border-sand bg-parchment py-16 lg:py-20">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="max-w-3xl">
+      <p class="eyebrow">{copy.contactPage.eyebrow}</p>
+      <h1 class="mt-4 font-serif text-4xl font-semibold tracking-tight text-forest sm:text-5xl">
+        {copy.contactPage.heading}
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed text-ink-soft">
+        {copy.contactPage.intro}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="bg-parchment py-16 lg:py-24">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+      <!-- Business Details -->
+      <aside class="lg:col-span-5 space-y-6 reveal">
+        <div class="rounded-sm border border-sand bg-ivory p-6 sm:p-8">
+          <h2 class="font-serif text-2xl font-semibold text-forest">
+            {copy.contactPage.detailsHeading}
+          </h2>
+          <dl class="mt-6 divide-y divide-sand text-sm">
+            <div class="py-4">
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-soil">
+                {copy.contactPage.contactPersonLabel}
+              </dt>
+              <dd class="mt-1 font-serif text-lg font-semibold text-forest">
+                {company.contactPerson}
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-soil">
+                {copy.contactPage.phoneLabel}
+              </dt>
+              <dd class="mt-1">
+                <a
+                  href={company.phoneHref}
+                  class="font-medium tabular-nums text-ink hover:text-forest hover:underline underline-offset-4"
+                >
+                  {company.phoneDisplay}
+                </a>
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-soil">
+                {copy.contactPage.whatsappLabel}
+              </dt>
+              <dd class="mt-1 flex flex-wrap items-center gap-3">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-medium tabular-nums text-whatsapp hover:underline underline-offset-4"
+                >
+                  {company.whatsappDisplay}
+                </a>
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-soil">
+                {copy.contactPage.emailLabel}
+              </dt>
+              <dd class="mt-1">
+                <a
+                  href={`mailto:${company.email}`}
+                  class="break-all font-medium text-ink hover:text-forest hover:underline underline-offset-4"
+                >
+                  {company.email}
+                </a>
+              </dd>
+            </div>
+            <div class="py-4">
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-soil">
+                {copy.contactPage.addressLabel}
+              </dt>
+              <dd class="mt-1 leading-relaxed text-ink-soft">
+                <address class="not-italic">
+                  {company.address.line1}<br />
+                  {company.address.line2}<br />
+                  {company.address.cityPostal}, {company.address.region}
+                </address>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <p class="border-l-2 border-soil pl-4 text-xs leading-relaxed text-bark">
+          {copy.contactPage.directWhatsappNote}
+        </p>
+      </aside>
+
+      <!-- WhatsApp Enquiry Form -->
+      <div class="lg:col-span-7 reveal reveal-delay-1">
+        <EnquiryForm locale={locale} />
+      </div>
+    </div>
+
+    <!-- Embedded Map -->
+    <div class="mt-12 reveal">
+      <LocationMap locale={locale} />
+    </div>
+  </div>
+</section>
